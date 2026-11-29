@@ -1,0 +1,157 @@
+slug,provider,category,files,annotation,off_goal_reason,quarantine_reason,folder_date
+kg_aarishasifkhan__plantvillage-potato-disease-dataset,Kaggle,classification_only,2152,yolo_autolabel,,,2026-04-27
+kg_abdallahalidev__plantvillage-dataset,Kaggle,classification_only,162916,yolo_autolabel,,,2026-04-18
+kg_abdulhasibuddin__plant-doc-dataset,Kaggle,classification_only,2552,yolo_autolabel,,,2026-04-23
+kg_alinedobrovsky__plant-disease-classification-merged-dataset,Kaggle,classification_only,79086,yolo_autolabel,,,2026-04-20
+kg_aman2000jaiswal__agriculture-crop-images,Kaggle,classification_only,1100,yolo_autolabel,,,2026-04-20
+kg_arjuntejaswi__plant-village,Kaggle,classification_only,20638,yolo_autolabel,,,2026-04-19
+kg_asadullahgalib__guava-disease-dataset,Kaggle,classification_only,3784,yolo_autolabel,,,2026-04-24
+kg_asheniranga__leaf-disease-dataset-combination,Kaggle,classification_only,53303,yolo_autolabel,,,2026-04-23
+kg_charuchaudhry__plantvillage-tomato-leaf-dataset,Kaggle,classification_only,29058,yolo_autolabel,,,2026-04-23
+kg_cookiefinder__tomato-disease-multiple-sources,Kaggle,classification_only,32535,yolo_autolabel,,,2026-04-21
+kg_dhamur__cotton-plant-disease,Kaggle,classification_only,26108,yolo_autolabel,,,2026-04-23
+kg_emmarex__plantdisease,Kaggle,classification_only,41276,yolo_autolabel,,,2026-04-18
+kg_fakhrealam9537__leaf-disease-segmentation-dataset,Kaggle,classification_only,7056,yolo_autolabel,,,2026-04-22
+kg_hafiznouman786__potato-plant-diseases-data,Kaggle,classification_only,4304,yolo_autolabel,,,2026-04-22
+kg_hsmcaju__d-kap,Kaggle,classification_only,419,yolo_autolabel,,,
+kg_imsparsh__deepweeds,Kaggle,classification_only,17509,yolo_autolabel,,,2026-04-25
+kg_jawadali1045__20k-multi-class-crop-disease-images,Kaggle,classification_only,18616,yolo_autolabel,,,2026-04-22
+kg_jay7080dev__rice-plant-diseases-dataset,Kaggle,classification_only,4684,yolo_autolabel,,,2026-04-25
+kg_kamal01__top-agriculture-crop-disease,Kaggle,classification_only,13324,yolo_autolabel,,,2026-04-26
+kg_karagwaanntreasure__plant-disease-detection,Kaggle,classification_only,35725,yolo_autolabel,,,2026-04-24
+kg_kushagra3204__wheat-plant-diseases,Kaggle,classification_only,14154,yolo_autolabel,,,2026-04-20
+kg_lavaman151__plantifydr-dataset,Kaggle,classification_only,125023,yolo_autolabel,,,2026-04-22
+kg_loki4514__rice-leaf-diseases-detection,Kaggle,classification_only,30235,yolo_autolabel,,,2026-04-21
+kg_marquis03__plants-classification,Kaggle,classification_only,30000,yolo,,,2026-04-21
+kg_mdwaquarazam__agricultural-crops-image-classification,Kaggle,classification_only,829,yolo_autolabel,,,2026-04-20
+kg_mexwell__crop-diseases-classification,Kaggle,classification_only,17938,yolo_autolabel,,,2026-04-24
+kg_mohitsingh1804__plantvillage,Kaggle,classification_only,54305,yolo_autolabel,,,2026-04-20
+kg_muratkokludataset__rice-image-dataset,Kaggle,classification_only,75000,yolo,,,2026-05-13
+kg_nafishamoin__new-bangladeshi-crop-disease,Kaggle,classification_only,14587,yolo,,,2026-04-23
+kg_ndisan__corn-leaf-disease,Kaggle,classification_only,4000,,,,2026-05-16
+kg_nirmalsankalana__crop-pest-and-disease-detection,Kaggle,classification_only,25220,yolo_autolabel,,,
+kg_nirmalsankalana__plant-diseases-training-dataset,Kaggle,classification_only,116147,yolo,,,2026-04-23
+kg_nirmalsankalana__plantdoc-dataset,Kaggle,classification_only,2922,yolo_autolabel,,,2026-04-24
+kg_olyadgetch__wheat-leaf-dataset,Kaggle,classification_only,407,needs_autolabel,,,2026-05-13
+kg_qramkrishna__corn-leaf-infection-dataset,Kaggle,classification_only,4225,,,,2026-05-13
+kg_rajkumar898__rice-plant-dataset,Kaggle,classification_only,1007,yolo_autolabel,,,2026-04-26
+kg_rashikrahmanpritom__plant-disease-recognition-dataset,Kaggle,classification_only,1532,yolo_autolabel,,,2026-04-19
+kg_rizwan123456789__potato-disease-leaf-datasetpld,Kaggle,classification_only,4072,yolo_autolabel,,,2026-04-21
+kg_sadmansakibmahi__plant-disease-expert,Kaggle,classification_only,200506,yolo,,,
+kg_saroz014__plant-disease,Kaggle,classification_only,108610,yolo_autolabel,,,2026-04-22
+kg_saroz014__plant-diseases,Kaggle,classification_only,434408,yolo_autolabel,,,2026-04-27
+kg_sebastianpalaciob__plantvillage-for-object-detection-yolo,Kaggle,classification_only,54293,yolo,,,
+kg_shubham2703__five-crop-diseases-dataset,Kaggle,classification_only,13324,yolo,,,2026-04-25
+kg_smaranjitghose__corn-or-maize-leaf-disease-dataset,Kaggle,classification_only,4188,yolo_autolabel,,,2026-04-19
+kg_sujallimje__plant-pathogens,Kaggle,classification_only,30190,,,,2026-09-10
+kg_tushar5harma__plant-village-dataset-updated,Kaggle,classification_only,67118,yolo_autolabel,,,2026-04-21
+kg_utkarshsaxenadn__fruits-classification,Kaggle,classification_only,10000,,,,2026-05-13
+kg_vbookshelf__rice-leaf-diseases,Kaggle,classification_only,120,yolo_autolabel,,,2026-04-19
+kg_vbookshelf__v2-plant-seedlings-dataset,Kaggle,classification_only,11078,yolo_autolabel,,,2026-04-19
+kg_vipoooool__new-plant-diseases-dataset,Kaggle,classification_only,175767,yolo_autolabel,,,2026-04-18
+gh_bindiya22__optimized-pesticide-spraying-system-for-sustainable-agriculture,GitHub,detection_plant_unverified,11014,,never registered (Jun-04 pull),,2026-06-04
+rf_alideniz25s-workspace__precision-hteiq,Roboflow Universe,detection_plant_unverified,9000,,never registered (Sep-09 pull),,2026-09-09
+rf_bishwarup-halder__crop-health-advisor,Roboflow Universe,detection_plant_unverified,15309,yolo,"crop health boxes, one unnamed class (quarantined in base v3)",,2026-09-06
+rf_suhaibs-workspace-z9kpw__plant-vpof4,Roboflow Universe,detection_plant_unverified,19008,,never registered (Jul-23 pull),,2026-07-23
+gh_lunaimer__tomatoweightai-yolov8-based-tomato-detection-and-weight-estimation-system,GitHub,off_goal,294,yolo,tomato fruit,,
+gh_minhvuongvu__train-yolov9-beehive-dataset,GitHub,off_goal,842,yolo,bees,,2026-06-01
+gh_vumhvg__train-yolov9-beehive-dataset,GitHub,off_goal,842,yolo,bees (copy),,
+gh_vuyyurusairamreddy__real-time-coconut-tree-disease-detection-and-management-using-yolov8-and-machine-learning-techniques,GitHub,off_goal,496,yolo,coconut tree disease,,2026-05-31
+astralhf__yonder,Hugging Face,off_goal,3,bbox,not plants,,
+d_shatnev__price_tag_detection,Hugging Face,off_goal,100,bbox,price tags,,
+dronefreak__brackish,Hugging Face,off_goal,5000,bbox,underwater fish (quarantined),"off-goal: underwater fish imagery, not weeds (S1 gate)",2026-08-23
+dronefreak__exdark,Hugging Face,off_goal,5000,bbox,low-light street scenes (quarantined),"0 labeled / 0 classes; ExDark = low-light street scenes, not weeds (S1 label gate)",2026-08-23
+dronefreak__gwhd,Hugging Face,off_goal,5000,bbox,"wheat heads, no labels (quarantined)","0 labeled / 0 classes; wheat-head detection, not weeds (S1 label gate)",2026-08-23
+dronefreak__seadronessee,Hugging Face,off_goal,5000,bbox,maritime search and rescue (quarantined),"off-goal: maritime SAR imagery, not weeds (S1 gate)",2026-08-23
+francesco__insects_mytwu,Hugging Face,off_goal,995,bbox,insects,,
+fvossel__csgo_player_detection,Hugging Face,off_goal,5000,bbox,video-game screenshots,,2026-09-06
+jbarrow__commonforms,Hugging Face,off_goal,30000,bbox,document forms,,
+kurianmelvin__commonforms,Hugging Face,off_goal,30000,bbox,document forms (copy),,
+niche_squad__colo,Hugging Face,off_goal,5970,bbox,livestock,,
+surenreddy__uvh_coco,Hugging Face,off_goal,26646,bbox,street/vehicle scenes,,
+wewocram__commonforms,Hugging Face,off_goal,30000,bbox,document forms (copy),,
+project_agml__synthetic_cowpea_pod_detection,Hugging Face (AgML),off_goal,2000,bbox,synthetic cowpea pods (quarantined),"degenerate labels: all 25 sampled boxes fail model-free geometry (100% sub-32px, 25/25 geom flags); also off-goal (cowpea pods)",2026-06-04
+kg_farukalam__tomato-leaf-diseases-detection-computer-vision,Kaggle,off_goal,737,yolo,tomato leaf disease boxes,,2026-04-22
+kg_parohod__warp-waste-recycling-plant-dataset,Kaggle,off_goal,13910,yolo,waste recycling,,
+kg_rupankarmajumdar__crop-pests-dataset,Kaggle,off_goal,13143,yolo,insect pests,,
+kg_sumn2u__riped-and-unriped-tomato-dataset,Kaggle,off_goal,354,yolo,tomato fruit ripeness,,
+kg_tarundalal__dangerous-insects-dataset,Kaggle,off_goal,1579,yolo_autolabel,insects,,
+kg_vencerlanz09__agricultural-pests-image-dataset,Kaggle,off_goal,5494,yolo_autolabel,insect pests,,
+rf_animal-ihvth__wild-cpbq1,Roboflow Universe,off_goal,5607,,wild animals,,2026-09-09
+rf_cbait__new-drugs,Roboflow Universe,off_goal,18495,,drugs,,2026-09-09
+rf_fyp-oof0h__smart-agriculture-miw1m,Roboflow Universe,off_goal,922,yolo,leaf disease boxes,,2026-06-08
+rf_kandasamy__crane_cabin,Roboflow Universe,off_goal,21872,,crane cabins,,2026-09-08
+rf_kk-5qwhk__wild-e0szf,Roboflow Universe,off_goal,9635,,wild animals,,2026-09-09
+rf_lemong__agriculture-xi7us,Roboflow Universe,off_goal,607,yolo,"huts, sheds, greenhouses",,2026-06-08
+rf_potholes-poluo__bounding-box-nwgvy,Roboflow Universe,off_goal,5686,,potholes,,2026-09-09
+rf_project-lx1kj__robot-x0awx,Roboflow Universe,off_goal,20906,,robots,,2026-09-09
+rf_robot-rd3gq__robot-vzfb5,Roboflow Universe,off_goal,7207,,robots,,2026-09-09
+rf_stage-rloh5__stage-jczfh,Roboflow Universe,off_goal,9955,,stage scenes,,2026-09-09
+rf_tshirtcolordetector__my-first-project-nxht0,Roboflow Universe,off_goal,1026,,t-shirts,,2026-08-28
+gh_07931350__weed-yolo,GitHub,weed_crop_detection,368,yolo,,,2026-05-31
+gh_tehreemnoor__yolov5-weed-detection-model,GitHub,weed_crop_detection,2006,yolo,,,2026-05-31
+francesco__grass_weeds,Hugging Face,weed_crop_detection,2486,bbox,,,2026-05-31
+francesco__weed_crop_aerial,Hugging Face,weed_crop_detection,1176,bbox,,,2026-04-16
+grass_weeds,Hugging Face,weed_crop_detection,2486,bbox,,,2026-05-27
+weedsense,Hugging Face,weed_crop_detection,1131,bbox+segmentation,,,2026-04-16
+project_agml__cotton_weed_detection,Hugging Face (AgML),weed_crop_detection,262,bbox,,"degenerate labels: all 5,670 sampled boxes are sub-pixel (0.000001x0.000003 of a 4096px image); model-free geometry check, not a probe artefact",2026-08-23
+project_agml__crop_weed_detection_latvia,Hugging Face (AgML),weed_crop_detection,1176,bbox,,,2026-08-23
+project_agml__greenhouse_crop_weed_detection,Hugging Face (AgML),weed_crop_detection,200,bbox,,,2026-08-23
+project_agml__imageweeds_aerial_weed_detection,Hugging Face (AgML),weed_crop_detection,551,bbox,,,2026-08-23
+project_agml__imageweeds_weed_detection,Hugging Face (AgML),weed_crop_detection,3208,bbox,,,2026-08-23
+project_agml__maize_weed_detection,Hugging Face (AgML),weed_crop_detection,500,bbox,,,2026-08-23
+project_agml__mh_weed16_weed_detection,Hugging Face (AgML),weed_crop_detection,5000,bbox,,,2026-08-23
+project_agml__three_season_weed_detection,Hugging Face (AgML),weed_crop_detection,5000,bbox,,,2026-08-23
+project_agml__weed_crop_detection,Hugging Face (AgML),weed_crop_detection,1120,bbox,,,2026-08-23
+kg_ravirajsinh45__crop-and-weed-detection-data-with-bounding-boxes,Kaggle,weed_crop_detection,1300,yolo,,,2026-04-19
+kg_vinayakshanawad__weedcrop-image-dataset,Kaggle,weed_crop_detection,2822,yolo,,,2026-04-22
+kg_yuzhenlu__cottonweeddet3,Kaggle,weed_crop_detection,796,intake_v1,,,
+rf_1111-gzfxi__weed-chilling,Roboflow Universe,weed_crop_detection,2063,yolo,,,2026-06-08
+rf_agrobot-weed-workspace__weed-detection-sd89f,Roboflow Universe,weed_crop_detection,5648,yolo,,,2026-08-24
+rf_chaitali-5f9xc__weed-detection-n0dy9,Roboflow Universe,weed_crop_detection,1661,yolo,,,2026-06-08
+rf_computer-vision-for-traffic-management-9ot3y__weed-detection-7tviy,Roboflow Universe,weed_crop_detection,3240,yolo,,,2026-06-08
+rf_corn-y933v__schwarz-weed1,Roboflow Universe,weed_crop_detection,973,intake_v1,,,
+rf_cotton-weed-detect__grass-weed-cotton-detect,Roboflow Universe,weed_crop_detection,2866,yolo,,,2026-06-08
+rf_detection-lztth__weed-detection-8bdyy,Roboflow Universe,weed_crop_detection,1661,yolo,,,2026-06-08
+rf_indian-institute-of-technology-roorkee-rlcww__weed-xeamn,Roboflow Universe,weed_crop_detection,1661,yolo,,,2026-06-08
+rf_itmo-mp0nn__grass-detection-4,Roboflow Universe,weed_crop_detection,787,yolo,,,2026-06-08
+rf_karthikeya-c8pvy__weed-detection-cwp10,Roboflow Universe,weed_crop_detection,1800,yolo,,,2026-06-08
+rf_kinjj__weed-avnag,Roboflow Universe,weed_crop_detection,87,yolo,,,2026-06-08
+rf_leopard-ai__weed-detection-8h4kx,Roboflow Universe,weed_crop_detection,1300,yolo,,,2026-06-08
+rf_main-otq0a__weed-in-paddy-field-wmjlr,Roboflow Universe,weed_crop_detection,957,yolo,,,2026-06-08
+rf_mrunal-ramanna-5c9iq__weed-detection-r67fp,Roboflow Universe,weed_crop_detection,1661,yolo,,,2026-06-08
+rf_myworkdrive__mlmodel2,Roboflow Universe,weed_crop_detection,246,intake_v1,,,
+rf_new-workspace-zbm50__weeds-qftz4,Roboflow Universe,weed_crop_detection,1977,yolo,,,2026-06-08
+rf_palmer-amaranth-id__palmer-amaranth-id,Roboflow Universe,weed_crop_detection,4269,intake_v1,,,
+rf_priyankas-workspace-o43oc__weeds1-dsqzl,Roboflow Universe,weed_crop_detection,3571,intake_v1,,,
+rf_project-5nvic__weed-detection-0tfsj,Roboflow Universe,weed_crop_detection,2561,yolo,,,2026-06-08
+rf_project-gfw5f__weed-detection-oxdom,Roboflow Universe,weed_crop_detection,1661,yolo,,,2026-06-08
+rf_python-lec__weed-detection-5bf1l,Roboflow Universe,weed_crop_detection,1661,yolo,,,2026-06-08
+rf_robtica-unileon-gluqm__farming-robotics,Roboflow Universe,weed_crop_detection,2053,yolo,,,2026-06-08
+rf_school-5ult5__weed-6a90d,Roboflow Universe,weed_crop_detection,2071,yolo,,,2026-06-08
+rf_school-wevfc__weeddec2-sqnot,Roboflow Universe,weed_crop_detection,9320,intake_v1,,,
+rf_srec-dthh0__crop-and-weed-detection-fqrtg,Roboflow Universe,weed_crop_detection,6552,yolo,,,2026-06-08
+rf_srec-dthh0__crop-weed-poxtn,Roboflow Universe,weed_crop_detection,5172,yolo,,,2026-06-08
+rf_test-8qezo__weed-detection-ycai2,Roboflow Universe,weed_crop_detection,2823,yolo,,,2026-06-08
+rf_test-gzc3r__crop-mfete,Roboflow Universe,weed_crop_detection,10040,yolo,,,2026-08-24
+rf_testleo__cottonweeddet3-ormw3,Roboflow Universe,weed_crop_detection,796,intake_v1,,,
+rf_tuf__weed-3434e,Roboflow Universe,weed_crop_detection,8700,yolo,,,2026-08-24
+rf_uav-qnoms__uav-wqshy,Roboflow Universe,weed_crop_detection,7004,yolo,,,2026-08-24
+rf_unitec-qdvgo__weed-detection-in-grass,Roboflow Universe,weed_crop_detection,2479,yolo,,,2026-06-08
+rf_university-of-peradeniya__weed-detection-ekr8i,Roboflow Universe,weed_crop_detection,6987,yolo,,,2026-06-08
+rf_vitif246x__weed-oqamx,Roboflow Universe,weed_crop_detection,2721,yolo,,,2026-06-08
+rf_vizerion__weed-detection-5ell6,Roboflow Universe,weed_crop_detection,4888,yolo,,,2026-06-08
+rf_weed-detection-o9sfb__weed-detection-in-a-field,Roboflow Universe,weed_crop_detection,3941,yolo,,,2026-06-08
+rf_weed-detection-pfrni__weed-detection-twqao,Roboflow Universe,weed_crop_detection,1661,yolo,,,2026-06-08
+rf_weed-project-zbfhf__weed-detection-aiml-35-weed-and-crop,Roboflow Universe,weed_crop_detection,4649,yolo,,,2026-06-08
+rf_weed-tnf9e__weed-bqdok,Roboflow Universe,weed_crop_detection,10000,yolo,,,2026-06-08
+rf_weeddetection-dab2e__weed-detection-6ibvx,Roboflow Universe,weed_crop_detection,1906,yolo,,,2026-06-08
+rf_weedtown__weedsv2-46hkh,Roboflow Universe,weed_crop_detection,600,intake_v1,,,
+rf_yolo-gyfyq__weed-ieda7,Roboflow Universe,weed_crop_detection,4067,yolo,,,2026-06-08
+rf_zig-zag-lnodr__weed-detection-a9s9v,Roboflow Universe,weed_crop_detection,9238,intake_v1,,,
+rf_zig-zag-lnodr__weed-detection-vanpe,Roboflow Universe,weed_crop_detection,1015,yolo,,,2026-06-08
+rf_zijian-peng__grass-weed-69hcm,Roboflow Universe,weed_crop_detection,2403,yolo,,,2026-06-08
+weedai_5c78d067-8750-4803-9cbe-57df8fae55e4,WeedAI,weed_crop_detection,614,intake_v1,,,
+weedai_7e03cd97-f462-439d-b4c7-b6289edcc21b,WeedAI,weed_crop_detection,13,intake_v1,,,
+zenodo_15808623,Zenodo,weed_crop_detection,230899,intake_v1,,,
+mediatum_1717366,mediaTUM,weed_crop_detection,4079,intake_v1,,,

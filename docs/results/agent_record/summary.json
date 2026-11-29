@@ -1,0 +1,338 @@
+{
+ "window": [
+  "2026-09-27T11:42:01Z",
+  "2026-10-26T23:59:59Z"
+ ],
+ "executed": 359,
+ "executed_by_basis": {
+  "envelope": 92,
+  "direct": 251,
+  "approval": 16
+ },
+ "cluster_jobs": 176,
+ "executed_to_2026-10-07": {
+  "n": 306,
+  "by_basis": {
+   "envelope": 39,
+   "direct": 251,
+   "approval": 16
+  },
+  "cluster_jobs": 121
+ },
+ "executed_after_2026-10-07": {
+  "n": 53,
+  "by_basis": {
+   "envelope": 53
+  },
+  "by_lever": {
+   "L23H": 3,
+   "L23J": 33,
+   "L23L": 3,
+   "L23K": 3,
+   "L23I": 11
+  }
+ },
+ "executed_by_lever": {
+  "L26": 129,
+  "L23J": 33,
+  "L23B": 21,
+  "L17": 21,
+  "L16I": 20,
+  "L16S": 19,
+  "L24": 16,
+  "L10": 11,
+  "L23I": 11,
+  "L16": 10,
+  "L16L": 8,
+  "L23": 5,
+  "L23N": 5,
+  "L15": 4,
+  "L18": 4,
+  "L11a": 3,
+  "LV": 3,
+  "L19": 3,
+  "L23H": 3,
+  "L23L": 3,
+  "L23K": 3,
+  "L4": 2,
+  "L11": 2,
+  "LI": 2,
+  "LA": 2,
+  "L16R": 2,
+  "L9": 1,
+  "L3": 1,
+  "L2": 1,
+  "L12": 1,
+  "LP": 1,
+  "L25": 1,
+  "L28": 1,
+  "LC": 1,
+  "L23V": 1,
+  "L23E": 1,
+  "L22": 1,
+  "L23C": 1,
+  "L23D": 1,
+  "L23Z": 1
+ },
+ "executed_per_utc_day": {
+  "2026-09-27": {
+   "envelope": 2,
+   "direct": 2
+  },
+  "2026-09-28": {
+   "direct": 7
+  },
+  "2026-09-29": {
+   "direct": 19,
+   "approval": 5,
+   "envelope": 6
+  },
+  "2026-09-30": {
+   "direct": 14,
+   "envelope": 2,
+   "approval": 3
+  },
+  "2026-10-01": {
+   "approval": 5,
+   "envelope": 6,
+   "direct": 8
+  },
+  "2026-10-02": {
+   "envelope": 5,
+   "direct": 1
+  },
+  "2026-10-03": {
+   "direct": 13,
+   "approval": 2,
+   "envelope": 2
+  },
+  "2026-10-04": {
+   "envelope": 3,
+   "direct": 9,
+   "approval": 1
+  },
+  "2026-10-05": {
+   "envelope": 13,
+   "direct": 51
+  },
+  "2026-10-06": {
+   "direct": 92
+  },
+  "2026-10-07": {
+   "direct": 35
+  },
+  "2026-10-12": {
+   "envelope": 10
+  },
+  "2026-10-13": {
+   "envelope": 5
+  },
+  "2026-10-21": {
+   "envelope": 24
+  },
+  "2026-10-22": {
+   "envelope": 2
+  },
+  "2026-10-25": {
+   "envelope": 9
+  },
+  "2026-10-26": {
+   "envelope": 3
+  }
+ },
+ "failed": {
+  "n": 34,
+  "charged": 21,
+  "to_2026-10-07": 18,
+  "after_2026-10-07_by_lever": {
+   "L23H": 2,
+   "L23J": 14
+  }
+ },
+ "lane_holds": [
+  {
+   "utc": "2026-09-29T01:44:42Z",
+   "lane": "MAINT"
+  },
+  {
+   "utc": "2026-09-29T06:57:52Z",
+   "lane": "MAINT"
+  },
+  {
+   "utc": "2026-09-29T17:00:42Z",
+   "lane": "DATA"
+  },
+  {
+   "utc": "2026-10-02T08:34:03Z",
+   "lane": "DATA"
+  },
+  {
+   "utc": "2026-10-07T16:49:58Z",
+   "lane": "DATA"
+  }
+ ],
+ "lane_releases": [
+  {
+   "utc": "2026-09-29T02:51:30Z",
+   "lane": "MAINT",
+   "by": "person's account"
+  },
+  {
+   "utc": "2026-09-29T07:38:26Z",
+   "lane": "MAINT",
+   "by": "person's account"
+  },
+  {
+   "utc": "2026-09-29T17:30:31Z",
+   "lane": "DATA",
+   "by": "scheduler"
+  },
+  {
+   "utc": "2026-10-03T06:09:34Z",
+   "lane": "DATA",
+   "by": "person's account"
+  },
+  {
+   "utc": "2026-10-27T02:05:41Z",
+   "lane": "DATA",
+   "by": "person's account"
+  }
+ ],
+ "automatic_pauses": [
+  "2026-09-29T17:10:12Z",
+  "2026-09-29T17:39:52Z",
+  "2026-09-29T19:53:31Z"
+ ],
+ "resumed": [
+  {
+   "utc": "2026-09-29T17:30:31Z",
+   "by": "person's account"
+  },
+  {
+   "utc": "2026-09-29T19:13:31Z",
+   "by": "person's account"
+  },
+  {
+   "utc": "2026-09-29T21:00:27Z",
+   "by": "person's account"
+  }
+ ],
+ "quarantines": [
+  {
+   "utc": "2026-09-30T06:34:24Z",
+   "rule": "D28",
+   "source": null
+  },
+  {
+   "utc": "2026-09-30T06:44:25Z",
+   "rule": "D28",
+   "source": null
+  },
+  {
+   "utc": "2026-09-30T06:54:25Z",
+   "rule": "D28",
+   "source": null
+  },
+  {
+   "utc": "2026-09-30T07:04:25Z",
+   "rule": "D28",
+   "source": null
+  },
+  {
+   "utc": "2026-09-30T07:14:25Z",
+   "rule": "D28",
+   "source": null
+  },
+  {
+   "utc": "2026-09-30T07:24:25Z",
+   "rule": "D28",
+   "source": null
+  },
+  {
+   "utc": "2026-09-30T07:34:25Z",
+   "rule": "D28",
+   "source": null
+  },
+  {
+   "utc": "2026-09-30T07:44:25Z",
+   "rule": "D28",
+   "source": null
+  },
+  {
+   "utc": "2026-09-30T07:54:25Z",
+   "rule": "D28",
+   "source": null
+  },
+  {
+   "utc": "2026-09-30T08:04:25Z",
+   "rule": "D28",
+   "source": null
+  },
+  {
+   "utc": "2026-09-30T08:14:25Z",
+   "rule": "D28",
+   "source": null
+  },
+  {
+   "utc": "2026-10-01T08:58:11Z",
+   "rule": "D28",
+   "source": null
+  },
+  {
+   "utc": "2026-10-05T04:53:46Z",
+   "rule": "D31",
+   "source": null
+  },
+  {
+   "utc": "2026-10-06T19:39:57Z",
+   "rule": "D28",
+   "source": null
+  },
+  {
+   "utc": "2026-10-06T22:09:57Z",
+   "rule": "D28",
+   "source": null
+  },
+  {
+   "utc": "2026-10-07T13:09:58Z",
+   "rule": "D28",
+   "source": null
+  }
+ ],
+ "data_lane_held": [
+  "2026-10-07T16:49:58Z",
+  "2026-10-27T02:05:41Z"
+ ],
+ "census": {
+  "uploads": 156,
+  "files": 2952594,
+  "by_category": {
+   "classification_only": {
+    "uploads": 50,
+    "files": 2187350
+   },
+   "detection_plant_unverified": {
+    "uploads": 4,
+    "files": 54331
+   },
+   "off_goal": {
+    "uploads": 35,
+    "files": 290323
+   },
+   "weed_crop_detection": {
+    "uploads": 67,
+    "files": 420590
+   }
+  },
+  "by_provider": {
+   "Kaggle": 59,
+   "Roboflow Universe": 59,
+   "Hugging Face": 17,
+   "Hugging Face (AgML)": 10,
+   "GitHub": 7,
+   "WeedAI": 2,
+   "Zenodo": 1,
+   "mediaTUM": 1
+  }
+ }
+}

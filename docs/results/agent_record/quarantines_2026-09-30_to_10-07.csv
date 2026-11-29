@@ -1,0 +1,17 @@
+scheduler_executed_utc,rule,source,stream,stream_seq,stream_quarantine_utc,seconds_after
+2026-09-30T06:34:24Z,D28,fvossel__csgo_player_detection,weed_stream_v1,2,2026-09-30T06:34:35Z,11
+2026-09-30T06:44:25Z,D28,project_agml__crop_weed_detection_latvia,weed_stream_v1,4,2026-09-30T06:44:49Z,24
+2026-09-30T06:54:25Z,D28,rf_bishwarup-halder__crop-health-advisor,weed_stream_v1,5,2026-09-30T06:54:38Z,13
+2026-09-30T07:04:25Z,D28,rf_new-workspace-zbm50__weeds-qftz4,weed_stream_v1,6,2026-09-30T07:05:00Z,35
+2026-09-30T07:14:25Z,D28,rf_project-5nvic__weed-detection-0tfsj,weed_stream_v1,7,2026-09-30T07:15:42Z,77
+2026-09-30T07:24:25Z,D28,rf_srec-dthh0__crop-and-weed-detection-fqrtg,weed_stream_v1,8,2026-09-30T07:26:40Z,135
+2026-09-30T07:34:25Z,D28,rf_srec-dthh0__crop-weed-poxtn,weed_stream_v1,9,2026-09-30T07:35:51Z,86
+2026-09-30T07:44:25Z,D28,rf_tuf__weed-3434e,weed_stream_v1,10,2026-09-30T07:45:02Z,37
+2026-09-30T07:54:25Z,D28,rf_uav-qnoms__uav-wqshy,weed_stream_v1,11,2026-09-30T07:54:58Z,33
+2026-09-30T08:04:25Z,D28,rf_university-of-peradeniya__weed-detection-ekr8i,weed_stream_v1,12,2026-09-30T08:05:33Z,68
+2026-09-30T08:14:25Z,D28,rf_weed-tnf9e__weed-bqdok,weed_stream_v1,13,2026-09-30T08:14:58Z,33
+2026-10-01T08:58:11Z,D28,weedai_5c78d067-8750-4803-9cbe-57df8fae55e4,weed_stream_v1,21,2026-10-01T08:58:22Z,11
+2026-10-05T04:53:46Z,D31,zenodo_15808623,weed_stream_v1_fork1364,15,2026-10-05T04:54:08Z,22
+2026-10-06T19:39:57Z,D28,rf_school-wevfc__weeddec2-sqnot,weed_stream_v1_fork1364,18,2026-10-06T19:42:33Z,156
+2026-10-06T22:09:57Z,D28,rf_priyankas-workspace-o43oc__weeds1-dsqzl,weed_stream_v1_fork1364,19,2026-10-06T22:11:58Z,121
+2026-10-07T13:09:58Z,D28,rf_weedtown__weedsv2-46hkh,weed_stream_v1_fork1364,20,2026-10-07T13:10:30Z,32

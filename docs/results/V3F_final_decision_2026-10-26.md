@@ -13,14 +13,19 @@ order after the decision. Bridges-2 has been offline since 2026-11-09 for PSC's 
 | | Set | Comparison | D | 90 % interval | z | Rule | Confirmed |
 |---|---|---|---|---|---|---|---|
 | P1 | development | BioCLIP 2 vs its LAION-2B CLIP ViT-L/14 starting model, naming two-stage B's boxes | +0.0757 | [+0.0597, +0.0918] | 7.77 | qualifies | yes |
-| P2 | development | two-stage B vs box detector on base B's 15,432 field images | +0.0102 | [-0.0002, +0.0218] | 1.62 | qualifies | no |
+| P2 | development | two-stage B vs box detector on base B's 15,432 field images | +0.0108 | [-0.0002, +0.0218] | 1.62 | qualifies | no |
 | P3 | development | two-stage B vs box detector on base B without the greenhouse frames | -0.0011 | [-0.0083, +0.0061] | -0.25 | inconclusive | no |
 | P4 | development | weighted box fusion of two-stage B's three box-detector seeds vs two-stage B | -0.0042 | [-0.0087, +0.0004] | -1.51 | inconclusive | no |
-| P5 | development | two-stage B vs RF-DETR-L (12 species, base A) | +0.0365 | [+0.0180, +0.0564] | 3.19 | qualifies | yes |
+| P5 | development | two-stage B vs RF-DETR-L (12 species, base A) | +0.0372 | [+0.0180, +0.0564] | 3.19 | qualifies | yes |
 | P6 | 2022 season | two-stage B′ vs 12-species YOLO11m on base A′ | +0.0345 | [+0.0087, +0.0602] | 2.20 | qualifies | yes |
 | P7 | 2023 season | one-class detector on base B′ vs on base A′ (target-species class-agnostic AP) | +0.0423 | [+0.0157, +0.0690] | 2.61 | qualifies | yes |
 | P8 | copy test | near copies of all 476 copy-test images vs none | +0.1381 | [+0.0695, +0.2067] | 3.31 | qualifies | yes |
 | P9 | copy test | near copies of 119 of them vs none | +0.0530 | [-0.0013, +0.1073] | 1.60 | qualifies | no |
+
+D is the decision statistic. For P2, P3 and P5 it is corrected for the earlier choice of two-stage B (V3F.3.3), as
+the interval and z already were; the report's plain differences are +0.0102, -0.0011 and +0.0365
+(`capacity/v3fam_v1_cont2_report.json`, `comparisons.P2.diff` 0.010827 and `plain.diff` 0.010239; P3 -0.0010756 and
+-0.0010809; P5 0.037189 and 0.036497). This table printed the plain values until 2026-11-29.
 
 P7's statistic per seed (not printed in the report): base B′ 0.149603, 0.159426, 0.163401; base A′ 0.109522,
 0.120397, 0.115479 (`docs/prereg/DS1_dev1_2026-10-30.md`). P1 and P4 reproduce the first decision step of
