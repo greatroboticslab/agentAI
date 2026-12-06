@@ -23,6 +23,7 @@ materialized every 5 minutes and at stop. A reaper thread finalizes sessions idl
 longer than 10 minutes (the robot sees 410 and re-opens — contract behavior), and
 sessions found still "live" at server start are finalized as interrupted.
 """
+import csv
 import gzip
 import json
 import math
@@ -236,11 +237,16 @@ def _fmt(v):
 
 
 def _write_csv(path: Path, header, rows):
+    # Quoted as CSV requires (csv module, QUOTE_MINIMAL): a text field holding a
+    # comma, a double quote or a line break used to be written bare, which shifted
+    # every later column of its row (events with free text, e.g. a language
+    # model's answer). Fields without such characters are written as before.
     tmp = path.with_suffix(".tmp")
-    with open(tmp, "w") as f:
-        f.write(",".join(header) + "\n")
+    with open(tmp, "w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(header)
         for r in rows:
-            f.write(",".join(_fmt(x) for x in r) + "\n")
+            w.writerow([_fmt(x) for x in r])
     tmp.replace(path)
 
 
