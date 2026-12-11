@@ -474,10 +474,17 @@ async def robot_session_start(request: Request):
         return _err(400, "robot_id and domain required")
     try:
         from . import db as _db
+        # The project registry lives in Mongo. Right after a reboot the dashboard
+        # can be up before mongod (about 2 min), and get_domain() then returns
+        # None just as for a project that does not exist; answer 503 so a client
+        # can tell "try again" from "create the project first".
+        if not _db.available():
+            return _err(503, "project registry not available yet — retry shortly",
+                        **{"Retry-After": "30"})
         if not _db.get_domain(domain):
             return _err(404, "unknown domain '%s' — create the project first" % domain)
     except Exception:
-        pass                                        # registry down: accept anyway
+        pass                                        # db module unusable: accept anyway
     name = str(body.get("name") or "").strip()[:80] or time.strftime("run-%Y%m%d-%H%M%S")
     goal = str(body.get("goal") or "").strip()[:1000]
     sources = [re.sub(r"[^a-z0-9_-]", "", str(x).lower())[:24]

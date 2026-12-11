@@ -1501,6 +1501,7 @@ def api_domains():
             out.append({
                 "domain": dom_id,
                 "display_name": d.get("display_name", dom_id),
+                "icon": d.get("icon") or "",
                 "taxonomy": d.get("taxonomy"),
                 "status": d.get("status"),
                 "target_metric": d.get("target_metric"),
@@ -1580,12 +1581,15 @@ def root():
     v3.0.107: data-driven — built-in Weed card + any domains created via the
     "+" (db.create_domain → COLL_DOMAINS) render automatically."""
     _extra = ""
+    _weed_icon = "&#127806;"
     try:
         import html as _htmlmod
         _esc = _htmlmod.escape
         from . import db as _db
         for _d in (_db.get_domains() or []):
             _did = str(_d.get("_id") or "")
+            if _did == "weed":
+                _weed_icon = _project_icon_html(_d, "&#127806;")
             if not _did or _did == "weed":
                 continue
             _nm = _esc(str(_d.get("display_name") or _did))
@@ -1599,7 +1603,7 @@ def root():
                       f'border-color:#334155">owner: {_own}</div>' if _own else '')
             _extra += (
                 f'<a class="agent" data-owner="{_own}" href="/agent/{_esc(_did)}">'
-                f'<div class="ic">&#128193;</div><div class="nm">{_nm}</div>'
+                f'<div class="ic">{_project_icon_html(_d)}</div><div class="nm">{_nm}</div>'
                 f'<div class="ds">{_desc}</div>{_badge}</a>')
     except Exception:
         _extra = ""
@@ -1704,7 +1708,7 @@ def root():
  </div>
  <div class="agents">
    <a class="agent" data-owner="" href="/agent/weed">
-     <div class="ic">&#127806;</div>
+     <div class="ic">__WEED_ICON__</div>
      <div class="nm">Weed Detection</div>
      <div class="ds">Harvests weed &amp; crop imagery, human-reviews labels, and trains detection
        models toward field-ready accuracy.</div>
@@ -1904,7 +1908,8 @@ def root():
   }
  </script>
 </body></html>'''
-    return HTMLResponse(html.replace("__EXTRA_AGENTS__", _extra))
+    return HTMLResponse(html.replace("__EXTRA_AGENTS__", _extra)
+                        .replace("__WEED_ICON__", _weed_icon))
 
 
 @app.get("/agent/weed", response_class=HTMLResponse)
@@ -2342,6 +2347,34 @@ async def api_agent_plan(request: Request):
                          "llm_error": llm_error})
 
 
+_ICON_MAX_CHARS = 16          # room for emoji sequences (ZWJ, skin tone, flags)
+_DEFAULT_PROJECT_ICON = "&#128193;"   # folder, the card icon before icons were settable
+
+
+def _clean_project_icon(raw) -> str:
+    """A project icon is an emoji (or a short emoji sequence). '' resets to the
+    default. Plain ASCII is refused, so the field cannot carry text or markup;
+    every place that shows it still HTML-escapes it. Raises ValueError."""
+    s = str(raw if raw is not None else "").strip()
+    if not s:
+        return ""
+    if len(s) > _ICON_MAX_CHARS:
+        raise ValueError("icon must be one emoji (at most %d characters)" % _ICON_MAX_CHARS)
+    if any(ord(c) < 0x80 or c.isspace() for c in s):
+        raise ValueError("icon must be an emoji, without letters, digits or spaces")
+    return s
+
+
+def _project_icon_html(dom, default: str = _DEFAULT_PROJECT_ICON) -> str:
+    """The project's icon, HTML-escaped, or `default` (already HTML)."""
+    import html as _hm
+    try:
+        ic = _clean_project_icon((dom or {}).get("icon"))
+    except ValueError:
+        ic = ""
+    return _hm.escape(ic) if ic else default
+
+
 def _can_manage_agent(actor: str, dom: dict) -> bool:
     """Owner of the agent, or any admin, may edit/delete it. The flagship 'weed'
     agent is admin-only (never owner-deletable)."""
@@ -2412,6 +2445,11 @@ async def api_agent_update(request: Request):
         fields["harvest_queries"] = [q.strip() for q in str(body["queries"]).split(",") if q.strip()]
     if "modality" in body and isinstance(body["modality"], list):
         fields["modality"] = [str(m).strip().lower() for m in body["modality"]]
+    if "icon" in body:
+        try:
+            fields["icon"] = _clean_project_icon(body["icon"])
+        except ValueError as e:
+            raise HTTPException(400, str(e))
     updated = _db.update_domain(domain_id, fields, actor=actor)
     if updated is None:
         raise HTTPException(503, "database unavailable")
@@ -8245,7 +8283,7 @@ def agent_generic(domain_id: str):
  .steps{{margin:14px 0 0;padding-left:20px;color:#475569;font-size:13.5px;line-height:1.7}}
  a.btn{{display:inline-block;margin-top:18px;text-decoration:none;background:#2563eb;color:#fff;font-weight:600;font-size:13px;padding:10px 16px;border-radius:9px}}
 </style></head><body>
- <div class="top"><a class="bc" href="/">&larr; Projects</a><h1>&#129516; {nm}</h1>
+ <div class="top"><a class="bc" href="/">&larr; Projects</a><h1>{_project_icon_html(d, "&#129516;")} {nm}</h1>
   <a class="bc" href="/supervision/{domain_id}" style="margin-left:auto">Supervision &rarr;</a>{'<a class="bc" href="/inc">INC campaign &rarr;</a>' if domain_id == "weed" else ''}</div>
  <div class="wrap"><div class="card">
    <span class="badge">&#9679; {st}</span>
@@ -8255,6 +8293,7 @@ def agent_generic(domain_id: str):
    {('<span class="badge" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4">field: ' + _h.escape(str(d.get("research_field"))) + '</span>') if d.get("research_field") else ''}
    <div id="manage" data-owner="{_owner}" style="display:none;margin-top:12px;padding-top:10px;border-top:1px solid #eef1f6">
      <button onclick="renameAgent()" style="border:1px solid #cbd5e1;background:#fff;color:#334;font-size:12px;padding:6px 11px;border-radius:7px;cursor:pointer">&#9998; Rename</button>
+     <button onclick="changeIcon()" style="border:1px solid #cbd5e1;background:#fff;color:#334;font-size:12px;padding:6px 11px;border-radius:7px;cursor:pointer">{_project_icon_html(d, "&#129516;")} Change icon</button>
      <button onclick="editQueries()" style="border:1px solid #cbd5e1;background:#fff;color:#334;font-size:12px;padding:6px 11px;border-radius:7px;cursor:pointer">&#9998; Edit seed queries</button>
      <button onclick="deleteAgent()" style="border:1px solid #fecaca;background:#fff;color:#dc2626;font-size:12px;padding:6px 11px;border-radius:7px;cursor:pointer">&#128465; Delete agent</button>
      <span id="mng-msg" style="font-size:12px;color:#475569;margin-left:6px"></span>
@@ -8839,6 +8878,12 @@ async function renameAgent(){
  try{var d=await (await fetch('/api/agent/update',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({domain:'__DOM__',display_name:nm.trim()})})).json();
   if(d&&d.ok){m.textContent='\\u2705 renamed';setTimeout(function(){location.reload();},700);}else{m.textContent='\\u274c '+((d&&(d.detail||d.msg))||'failed');}}catch(e){m.textContent='\\u274c '+e;}
 }
+async function changeIcon(){
+ var ic=prompt('Project icon: paste one emoji (e.g. \\ud83d\\udc15 or \\ud83e\\udd16). Leave empty for the default.',__ICON_JS__);if(ic===null)return;
+ var m=document.getElementById('mng-msg');m.textContent='\\u23f3';
+ try{var r=await fetch('/api/agent/update',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({domain:'__DOM__',icon:ic.trim()})});var d=await r.json();
+  if(r.ok&&d&&d.ok){m.textContent='\\u2705 icon saved';setTimeout(function(){location.reload();},700);}else{m.textContent='\\u274c '+((d&&(d.detail||d.msg))||'failed');}}catch(e){m.textContent='\\u274c '+e;}
+}
 async function editQueries(){
  var q=prompt('Seed search queries (comma-separated):');if(q===null)return;
  var m=document.getElementById('mng-msg');m.textContent='\\u23f3';
@@ -8940,6 +8985,11 @@ async function saveCap(){
 loadCap();
 </script></body></html>''')
     page = page.replace("__DOM__", domain_id)
+    try:
+        _cur_icon = _clean_project_icon(d.get("icon"))
+    except ValueError:
+        _cur_icon = ""
+    page = page.replace("__ICON_JS__", json.dumps(_cur_icon))
     return HTMLResponse(page)
 
 

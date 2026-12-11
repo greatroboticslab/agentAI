@@ -1083,7 +1083,7 @@ def update_domain(domain_id: str, fields: dict, actor: str = "user") -> Optional
     if db is None:
         return None
     allowed = {"display_name", "task", "modality", "model", "harvest_queries",
-               "n_subagents", "target_metric", "status"}
+               "n_subagents", "target_metric", "status", "icon"}
     sets = {k: v for k, v in (fields or {}).items() if k in allowed}
     if not sets:
         return get_domain(domain_id)
