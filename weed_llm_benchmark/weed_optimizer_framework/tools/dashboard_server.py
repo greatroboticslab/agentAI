@@ -1559,6 +1559,7 @@ def api_domains():
                 "domain": dom_id,
                 "display_name": d.get("display_name", dom_id),
                 "icon": d.get("icon") or "",
+                "icon_url": _project_icon_url(d.get("_id")),
                 "taxonomy": d.get("taxonomy"),
                 "status": d.get("status"),
                 "target_metric": d.get("target_metric"),
@@ -2422,9 +2423,39 @@ def _clean_project_icon(raw) -> str:
     return s
 
 
-def _project_icon_html(dom, default: str = _DEFAULT_PROJECT_ICON) -> str:
-    """The project's icon, HTML-escaped, or `default` (already HTML)."""
+# A project's icon may also be a picture: a square JPEG, 256 x 256, in PROJECT_ICONS_DIR (default
+# results/framework/project_icons/<project>.jpg), set by the owner or an admin (POST /api/agent/icon_image).
+# Where there is one it is shown in a frame instead of the emoji: on the card at /, in the project page header,
+# and in /api/domains as icon_url. Uploads are re-encoded: EXIF (a GPS position included) is dropped and the
+# orientation applied.
+_ICONS_DIR = Path(os.environ.get("PROJECT_ICONS_DIR") or str(REPO / "results" / "framework" / "project_icons"))
+_ICON_IMG_PX = 256
+_BTN_SMALL = ("border:1px solid #cbd5e1;background:#fff;color:#334;font-size:12px;padding:6px 11px;"
+              "border-radius:7px;cursor:pointer")
+_ICON_IMG_MAX_BYTES = 12 * 1024 * 1024
+
+
+def _icon_id(domain_id) -> str:
+    return re.sub(r"[^a-z0-9_]+", "", str(domain_id or "").lower())[:40]
+
+
+def _project_icon_url(domain_id):
+    """URL of the project's icon picture (with a version for caching), or None."""
+    did = _icon_id(domain_id)
+    fp = _ICONS_DIR / f"{did}.jpg"
+    if not did or not fp.is_file():
+        return None
+    return f"/project_icon/{did}?v={int(fp.stat().st_mtime)}"
+
+
+def _project_icon_html(dom, default: str = _DEFAULT_PROJECT_ICON, px: int = 56) -> str:
+    """The project's icon picture in its frame, else its emoji (HTML-escaped), else `default` (already HTML)."""
     import html as _hm
+    url = _project_icon_url((dom or {}).get("_id"))
+    if url:
+        return (f'<img class="picon" src="{_hm.escape(url)}" alt="" width="{px}" height="{px}" '
+                f'style="width:{px}px;height:{px}px;object-fit:cover;vertical-align:middle;border-radius:{max(6, px // 5)}px;'
+                f'border:2px solid #e2e8f0;box-shadow:0 0 0 1px rgba(15,23,42,.35),0 2px 8px rgba(0,0,0,.25);background:#0b1220">')
     try:
         ic = _clean_project_icon((dom or {}).get("icon"))
     except ValueError:
@@ -2511,6 +2542,79 @@ async def api_agent_update(request: Request):
     if updated is None:
         raise HTTPException(503, "database unavailable")
     return JSONResponse({"ok": True, "domain": domain_id})
+
+
+@app.get("/project_icon/{domain_id}")
+def project_icon(domain_id: str):
+    did = _icon_id(domain_id)
+    fp = _ICONS_DIR / f"{did}.jpg"
+    if not did or not fp.is_file():
+        raise HTTPException(404, "no icon picture")
+    return FileResponse(str(fp), media_type="image/jpeg", headers={"Cache-Control": "private, max-age=86400"})
+
+
+@app.post("/api/agent/icon_image")
+async def api_agent_icon_image(request: Request):
+    """Set or remove a project's icon picture. JSON body: domain, and image (a data URL or base64 JPEG, PNG or
+    WebP) with an optional crop [x, y, w, h] as fractions of the picture (default: the centred square), or
+    remove: true. The picture is cut square and stored at 256 x 256. Owner or admin only."""
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    domain_id = _icon_id(body.get("domain"))
+    if not domain_id:
+        raise HTTPException(400, "domain required")
+    from . import db as _db
+    dom = _db.get_domain(domain_id)
+    if not dom:
+        raise HTTPException(404, f"no project '{domain_id}'")
+    actor = _actor_from_request(request)
+    if not _can_manage_agent(actor, dom):
+        raise HTTPException(403, "only the project's owner or an admin can change its icon")
+    fp = _ICONS_DIR / f"{domain_id}.jpg"
+    if body.get("remove"):
+        fp.unlink(missing_ok=True)
+        return JSONResponse({"ok": True, "domain": domain_id, "removed": True})
+    img = body.get("image")
+    if not img:
+        raise HTTPException(400, "no picture given")
+    import base64 as _b64
+    import io as _io
+    from PIL import Image as _PI, ImageOps as _PIO
+    raw = str(img).split(",", 1)[1] if str(img).startswith("data:") else str(img)
+    try:
+        data = _b64.b64decode(raw, validate=False)
+    except Exception:
+        raise HTTPException(400, "the picture is not valid base64")
+    if len(data) > _ICON_IMG_MAX_BYTES:
+        raise HTTPException(413, "the picture is larger than 12 MB")
+    try:
+        im = _PI.open(_io.BytesIO(data))
+        if im.format not in ("JPEG", "PNG", "WEBP", "MPO"):
+            raise ValueError(im.format)
+        im = _PIO.exif_transpose(im).convert("RGB")
+    except Exception:
+        raise HTTPException(400, "use a JPEG, PNG or WebP picture")
+    W, H = im.size
+    crop = body.get("crop")
+    if crop:
+        try:
+            x, y, w, h = [float(v) for v in crop]
+            if not (0 <= x < 1 and 0 <= y < 1 and 0 < w <= 1 - x + 1e-9 and 0 < h <= 1 - y + 1e-9):
+                raise ValueError
+        except Exception:
+            raise HTTPException(400, "crop must be [x, y, w, h], fractions of the picture inside it")
+        box = (round(x * W), round(y * H), round((x + w) * W), round((y + h) * H))
+    else:
+        side = min(W, H)
+        box = ((W - side) // 2, (H - side) // 2, (W - side) // 2 + side, (H - side) // 2 + side)
+    im = _PIO.fit(im.crop(box), (_ICON_IMG_PX, _ICON_IMG_PX), method=_PI.LANCZOS)
+    _ICONS_DIR.mkdir(parents=True, exist_ok=True)
+    tmp = fp.with_suffix(".tmp")
+    im.save(tmp, "JPEG", quality=90, optimize=True)
+    os.replace(tmp, fp)
+    return JSONResponse({"ok": True, "domain": domain_id, "url": _project_icon_url(domain_id)})
 
 
 # v3.0.146 — agents are COMPONENTS inside a project (freely composed, 0..N).
@@ -8277,6 +8381,8 @@ def agent_generic(domain_id: str):
     import html as _h
     nm = _h.escape(str(d.get("display_name") or domain_id))
     st = _h.escape(str(d.get("status") or "created"))
+    _icon_rm = (f'<button onclick="removeIconPicture()" style="{_BTN_SMALL}">Remove picture</button>'
+                if _project_icon_url(domain_id) else "")
     qs = d.get("harvest_queries") or []
     qline = _h.escape(", ".join(qs)) if qs else "&mdash; none set &mdash;"
     # v3.0.137: generalized agent attributes (default to image/detection/yolo)
@@ -8340,7 +8446,7 @@ def agent_generic(domain_id: str):
  .steps{{margin:14px 0 0;padding-left:20px;color:#475569;font-size:13.5px;line-height:1.7}}
  a.btn{{display:inline-block;margin-top:18px;text-decoration:none;background:#2563eb;color:#fff;font-weight:600;font-size:13px;padding:10px 16px;border-radius:9px}}
 </style></head><body>
- <div class="top"><a class="bc" href="/">&larr; Projects</a><h1>{_project_icon_html(d, "&#129516;")} {nm}</h1>
+ <div class="top"><a class="bc" href="/">&larr; Projects</a><h1>{_project_icon_html(d, "&#129516;", px=48)} {nm}</h1>
   <a class="bc" href="/supervision/{domain_id}" style="margin-left:auto">Supervision &rarr;</a>{'<a class="bc" href="/inc">INC campaign &rarr;</a>' if domain_id == "weed" else ''}</div>
  <div class="wrap"><div class="card">
    <span class="badge">&#9679; {st}</span>
@@ -8350,7 +8456,9 @@ def agent_generic(domain_id: str):
    {('<span class="badge" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4">field: ' + _h.escape(str(d.get("research_field"))) + '</span>') if d.get("research_field") else ''}
    <div id="manage" data-owner="{_owner}" style="display:none;margin-top:12px;padding-top:10px;border-top:1px solid #eef1f6">
      <button onclick="renameAgent()" style="border:1px solid #cbd5e1;background:#fff;color:#334;font-size:12px;padding:6px 11px;border-radius:7px;cursor:pointer">&#9998; Rename</button>
-     <button onclick="changeIcon()" style="border:1px solid #cbd5e1;background:#fff;color:#334;font-size:12px;padding:6px 11px;border-radius:7px;cursor:pointer">{_project_icon_html(d, "&#129516;")} Change icon</button>
+     <button onclick="changeIcon()" style="border:1px solid #cbd5e1;background:#fff;color:#334;font-size:12px;padding:6px 11px;border-radius:7px;cursor:pointer">{_project_icon_html(d, "&#129516;", px=18)} Change icon</button>
+     <button onclick="document.getElementById('icFile').click()" style="border:1px solid #cbd5e1;background:#fff;color:#334;font-size:12px;padding:6px 11px;border-radius:7px;cursor:pointer">Icon picture</button>{_icon_rm}
+     <input type="file" id="icFile" accept="image/jpeg,image/png,image/webp" style="display:none" onchange="iconPicture(this)">
      <button onclick="editQueries()" style="border:1px solid #cbd5e1;background:#fff;color:#334;font-size:12px;padding:6px 11px;border-radius:7px;cursor:pointer">&#9998; Edit seed queries</button>
      <button onclick="deleteAgent()" style="border:1px solid #fecaca;background:#fff;color:#dc2626;font-size:12px;padding:6px 11px;border-radius:7px;cursor:pointer">&#128465; Delete agent</button>
      <span id="mng-msg" style="font-size:12px;color:#475569;margin-left:6px"></span>
@@ -8934,6 +9042,21 @@ async function renameAgent(){
  var m=document.getElementById('mng-msg');m.textContent='\\u23f3';
  try{var d=await (await fetch('/api/agent/update',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({domain:'__DOM__',display_name:nm.trim()})})).json();
   if(d&&d.ok){m.textContent='\\u2705 renamed';setTimeout(function(){location.reload();},700);}else{m.textContent='\\u274c '+((d&&(d.detail||d.msg))||'failed');}}catch(e){m.textContent='\\u274c '+e;}
+}
+function iconPicture(inp){
+ var f=inp.files&&inp.files[0];if(!f)return;
+ var m=document.getElementById('mng-msg');m.textContent='\\u23f3 uploading';
+ var rd=new FileReader();rd.onload=async function(){
+  try{var r=await fetch('/api/agent/icon_image',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({domain:'__DOM__',image:rd.result})});var d=await r.json();
+   if(r.ok&&d&&d.ok){m.textContent='\\u2705 icon picture saved';setTimeout(function(){location.reload();},700);}else{m.textContent='\\u274c '+((d&&(d.detail||d.msg))||'failed');}}catch(e){m.textContent='\\u274c '+e;}
+  inp.value='';};
+ rd.readAsDataURL(f);
+}
+async function removeIconPicture(){
+ if(!confirm('Remove the icon picture? The emoji icon is shown again.'))return;
+ var m=document.getElementById('mng-msg');m.textContent='\\u23f3';
+ try{var r=await fetch('/api/agent/icon_image',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({domain:'__DOM__',remove:true})});var d=await r.json();
+  if(r.ok&&d&&d.ok){m.textContent='\\u2705 removed';setTimeout(function(){location.reload();},700);}else{m.textContent='\\u274c '+((d&&(d.detail||d.msg))||'failed');}}catch(e){m.textContent='\\u274c '+e;}
 }
 async function changeIcon(){
  var ic=prompt('Project icon: paste one emoji (e.g. \\ud83d\\udc15 or \\ud83e\\udd16). Leave empty for the default.',__ICON_JS__);if(ic===null)return;
