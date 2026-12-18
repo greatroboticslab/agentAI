@@ -639,11 +639,18 @@ a{transition:color .12s}
 #_appnav ._menu.on{display:block}
 #_appnav ._menu a{display:block;padding:9px 12px;font-weight:500}
 #_appnav ._menu a:hover{background:rgba(255,255,255,.08);color:#fff !important}
+#_appnav ._thsw{align-self:center;display:flex;align-items:center;gap:2px;margin-left:4px;padding:2px;border-radius:9px;
+ border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+#_appnav ._thsw b,#_appnav ._thsw a{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:7px}
+#_appnav ._thsw b{background:rgba(255,255,255,.13);color:#fff}
+#_appnav ._menu a._thm{display:none}
 @media(max-width:640px){
  #_appnav{padding:8px 10px;gap:6px}
  #_appnav ._brand{font-size:13px;width:100%;margin-bottom:2px}
  #_appnav a{font-size:12.5px;padding:6px 10px}
  #_appnav ._more{margin-left:auto}
+ #_appnav ._thsw{display:none}
+ #_appnav ._menu a._thm{display:block;border-top:1px solid rgba(255,255,255,.10);margin-top:4px;border-radius:0 0 8px 8px}
 }
 /* page-specific old bars become a SECONDARY action row under the app bar */
 .top{background:rgba(9,13,21,.72) !important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
@@ -899,13 +906,19 @@ _APP_NAV = '''<nav id="_appnav" aria-label="Main">
    <a href="/roboflow">&#128202; Roboflow</a>
    <a href="/console">&#9881; Advanced console</a>
    <a href="/manual">&#128214; Full documentation</a>
+   <a class="_thm" href="#" data-t="light">&#9788; Light pages</a>
   </div>
  </div>
+ <div class="_thsw" title="Page colours"><b>Dark</b><a href="#" data-t="light">Light</a></div>
 </nav>
 <script>
 function _navMore(e){ if(e)e.stopPropagation();
  var m=document.getElementById('_navmenu'); if(m)m.classList.toggle('on'); }
 document.addEventListener('click',function(){var m=document.getElementById('_navmenu');if(m)m.classList.remove('on');});
+// Dark / Light page colours: the choice is the ui_theme cookie, which the server reads on every page
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('#_appnav [data-t]'):null;
+ if(!a)return; e.preventDefault();
+ document.cookie='ui_theme='+a.getAttribute('data-t')+'; path=/; max-age=31536000; samesite=lax'; location.reload();});
 (function _navInit(){
  // highlight the current section
  var here=location.pathname;
@@ -1044,12 +1057,32 @@ _LOGIN_BADGE = (
 )
 
 
+# Page colours, chosen by each user with the Dark / Light switch next to the account badge (the ui_theme
+# cookie): "classic", the dark design system above, or "light" (ui_academic.py: white pages, one blue accent,
+# serif titles, no emoji or decorative effects). DASH_THEME=light makes light the default for a server.
+from . import ui_academic as _UIAC
+_THEME_DEFAULT = "light" if (os.environ.get("DASH_THEME") or "").strip().lower() in ("light", "academic") else "classic"
+_STATIC_UI = Path(__file__).resolve().parent / "static_ui"
+if _STATIC_UI.is_dir():
+    app.mount("/static/ui", StaticFiles(directory=str(_STATIC_UI)), name="static_ui")
+
+
+def _ui_theme(request) -> str:
+    v = (request.cookies.get("ui_theme") or "").strip().lower()
+    return v if v in ("classic", "light") else _THEME_DEFAULT
+
+
+# DASH_NO_WARMERS=1 skips the two startup warmers (cluster SSH and /classes thumbnails), for a second
+# instance that shares the data directory with the main one.
+_NO_WARMERS = os.environ.get("DASH_NO_WARMERS", "") == "1"
+
+
 @app.on_event("startup")
 def _warm_cluster_master():
     """v3.0.99.46: in lab-control mode, eagerly open + keep alive the SSH
     ControlMaster to the cluster so user actions hit a WARM connection (~1-2s)
     instead of a cold password handshake (~15s → felt like 'buttons hang')."""
-    if not _CLUSTER_SSH:
+    if not _CLUSTER_SSH or _NO_WARMERS:
         return
     import threading, time as _t
 
@@ -1063,6 +1096,23 @@ def _warm_cluster_master():
     threading.Thread(target=warmer, daemon=True,
                      name="cluster_master_warmer").start()
     log.info("[cluster] ControlMaster warmer started")
+
+
+def _light_page(text, path):
+    """Light page colours: rewrite the page's own colours and effects, then add the responsive rules and the
+    light navigation bar (the alarms, login badge and stylesheet are added by the caller)."""
+    if "_rwd" not in text:
+        if "</head>" in text:
+            text = text.replace("</head>", _RESPONSIVE_CSS + "</head>", 1)
+        else:
+            text = _RESPONSIVE_CSS + text
+    text = _UIAC.transform_cached(text, path)
+    if ('id="_appnav"' not in text and path != "/login"
+            and path != "/recorder" and not path.startswith("/r/")):
+        _m = re.search(r"<body[^>]*>", text)
+        if _m:
+            text = text[:_m.end()] + _UIAC.nav_html(_APP_NAV) + text[_m.end():]
+    return text
 
 
 @app.middleware("http")
@@ -1080,7 +1130,10 @@ async def _inject_responsive_css(request: Request, call_next):
         body += chunk
     try:
         text = body.decode("utf-8", "replace")
-        if "_rwd" not in text:
+        _light = _ui_theme(request) == "light"
+        if _light:
+            text = _light_page(text, request.url.path)
+        elif "_rwd" not in text:
             # v3.12: inject the design system (_ui) then the responsive tweaks,
             # both right before </head> so they sit AFTER the page's own <style>
             # (design system wins on skin; responsive @media wins on mobile).
@@ -1134,6 +1187,8 @@ async def _inject_responsive_css(request: Request, call_next):
         if ("_authbadge" not in text and request.url.path != "/login"
                 and "</body>" in text):
             text = text.replace("</body>", _LOGIN_BADGE + "</body>", 1)
+        if _light and "</head>" in text and 'id="_ac"' not in text:
+            text = text.replace("</head>", _UIAC.head_html() + "</head>", 1)
         body = text.encode("utf-8")
     except Exception:
         pass
@@ -1152,6 +1207,8 @@ async def _inject_responsive_css(request: Request, call_next):
 @app.on_event("startup")
 def _prewarm_classes_cache():
     import threading
+    if _NO_WARMERS:
+        return
     # v3.0.43.22: uvicorn runs --workers 2, so this startup hook fires in
     # BOTH processes → two prewarm threads racing on the same cache dir
     # (duplicate work + Lustre contention). Guard with an atomic lock file
